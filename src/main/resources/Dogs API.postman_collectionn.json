@@ -1,0 +1,250 @@
+{
+	"info": {
+		"_postman_id": "ac52f9aa-0dd9-44c4-bb2e-121a2f2de2bb",
+		"name": "Dogs API",
+		"description": "Postman collection for Dogs API CRUD with pagination and filter={} query parameter.",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "27580916"
+	},
+	"item": [
+		{
+			"name": "Dogs",
+			"item": [
+				{
+					"name": "Create Dog",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test('Created', function () { pm.expect(pm.response.code).to.be.oneOf([200,201]); });",
+									"var json = pm.response.json(); if (json && json.id) { pm.collectionVariables.set('dogId', json.id); }"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"Rex\",\n  \"breed\": \"German Shepherd\",\n  \"supplier\": \"North Kennels\",\n  \"badgeId\": \"K9-100\",\n  \"gender\": \"MALE\",\n  \"birthDate\": \"2020-01-15\",\n  \"dateAcquired\": \"2021-03-01\",\n  \"currentStatus\": \"IN_SERVICE\",\n  \"leavingDate\": null,\n  \"leavingReason\": null,\n  \"kennellingCharacteristic\": \"Good with kids\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/dogs",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"dogs"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "List Dogs no filter",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/dogs?",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"dogs"
+							],
+							"query": [
+								{
+									"key": "",
+									"value": null
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "List Dogs With filter",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/dogs?breed=English%20Springer%20Spaniel",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"dogs"
+							],
+							"query": [
+								{
+									"key": "breed",
+									"value": "English%20Springer%20Spaniel"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "List Dogs With page",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/dogs?breed=English%20Springer%20Spaniel",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"dogs"
+							],
+							"query": [
+								{
+									"key": "breed",
+									"value": "English%20Springer%20Spaniel"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Dog by ID",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/dogs/{{dogId}}",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"dogs",
+								"{{dogId}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update Dog",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"Rex Updated\",\n  \"breed\": \"German Shepherd\",\n  \"supplier\": \"North Kennels\",\n  \"badgeId\": \"K9-100\",\n  \"gender\": \"MALE\",\n  \"birthDate\": \"2020-01-15\",\n  \"dateAcquired\": \"2021-03-01\",\n  \"currentStatus\": \"IN_SERVICE\",\n  \"leavingDate\": null,\n  \"leavingReason\": null,\n  \"kennellingCharacteristic\": \"Good with kids and other dogs\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/dogs/{{dogId}}",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"dogs",
+								"{{dogId}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Dog",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test('No Content', function () { pm.expect(pm.response.code).to.eql(204); });"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/dogs/{{dogId}}",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"dogs",
+								"{{dogId}}"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		}
+	],
+	"variable": [
+		{
+			"key": "baseUrl",
+			"value": "http://localhost:8080/api/dogs"
+		},
+		{
+			"key": "dogId",
+			"value": "1"
+		}
+	]
+}
